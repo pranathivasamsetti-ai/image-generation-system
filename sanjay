@@ -1,0 +1,17 @@
+import torch
+from diffusers import StableDiffusionPipeline
+import matplotlib.pyplot as plt
+
+# Corrected model_id from 'runwaym1/stable-diffusion-v1-5' to 'runwayml/stable-diffusion-v1-5'
+model_id = "runwayml/stable-diffusion-v1-5"
+pipe=StableDiffusionPipeline.from_pretrained(
+    model_id
+).to("cuda")
+
+prompt = "A boy play with a mother under the tree"
+result = pipe(prompt).images[0] # Access the first image in the list
+
+plt.figure(figsize=(8,6))
+plt.axis("off")
+plt.imshow(result) # Corrected from plt.inshow to plt.imshow
+plt.show()
